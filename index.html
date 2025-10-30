@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyDay Web Task Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2 class="logo">MyDay Web</h2>
+        <nav>
+          <ul>
+            <li class="nav-item active" data-section="day">My Day</li>
+            <li class="nav-item" data-section="important">Important</li>
+            <li class="nav-item" data-section="planned">Planned</li>
+            <li class="nav-item" data-section="all-tasks">All Tasks</li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main">
+        <!-- My Day Section -->
+        <section id="day" class="section active">
+          <header class="main-header">
+            <div>
+              <h2>My Day</h2>
+              <p id="current-date">Tuesday, October 7</p>
+            </div>
+            <button class="add-task-btn" data-section="day">+ Add Task</button>
+          </header>
+
+          <section class="progress-section">
+            <p>Today's Progress</p>
+            <div class="progress-bar">
+              <div class="progress" id="day-progress" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="day-progress-text"
+              >0 of 0 completed</span
+            >
+          </section>
+
+          <div id="day-tasks-container">
+            <!-- Tasks will be added here dynamically -->
+          </div>
+        </section>
+
+        <!-- Important Section -->
+        <section id="important" class="section">
+          <header class="main-header">
+            <div class="title-section">
+              <div class="icon">⭐</div>
+              <div>
+                <h2>Important</h2>
+                <p id="important-count">0 tasks starred</p>
+              </div>
+            </div>
+            <button class="add-task-btn" data-section="important">
+              + Add Task
+            </button>
+          </header>
+
+          <section class="progress-section">
+            <p>Progress</p>
+            <div class="progress-bar">
+              <div
+                class="progress"
+                id="important-progress"
+                style="width: 0%"
+              ></div>
+            </div>
+            <span class="progress-text" id="important-progress-text"
+              >0 of 0 completed</span
+            >
+          </section>
+
+          <div id="important-tasks-container">
+            <!-- Tasks will be added here dynamically -->
+          </div>
+        </section>
+
+        <!-- Planned Section -->
+        <section id="planned" class="section">
+          <header class="main-header">
+            <div class="title-section">
+              <div class="icon blue">📅</div>
+              <div>
+                <h2>Planned</h2>
+                <p id="planned-count">0 tasks scheduled</p>
+              </div>
+            </div>
+            <button class="add-task-btn" data-section="planned">
+              + Add Task
+            </button>
+          </header>
+
+          <div id="planned-tasks-container">
+            <!-- Tasks will be added here dynamically -->
+          </div>
+        </section>
+
+        <!-- All Tasks Section -->
+        <section id="all-tasks" class="section">
+          <header class="main-header">
+            <div class="title-section">
+              <div class="icon green">✅</div>
+              <div>
+                <h2>All Tasks</h2>
+                <p id="all-tasks-count">0 total • 0 completed</p>
+              </div>
+            </div>
+            <button class="add-task-btn" data-section="all-tasks">
+              + Add Task
+            </button>
+          </header>
+
+          <section class="progress-section">
+            <p>Overall Progress</p>
+            <div class="progress-bar">
+              <div class="progress" id="all-progress" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="all-progress-text"
+              >0 of 0 completed</span
+            >
+          </section>
+
+          <!-- Filter Tabs -->
+          <div class="filter-tabs">
+            <div class="filter-tab active" data-filter="all">All</div>
+            <div class="filter-tab" data-filter="work">Work</div>
+            <div class="filter-tab" data-filter="personal">Personal</div>
+          </div>
+
+          <!-- All Tasks Container -->
+          <div id="all-tasks-container">
+            <!-- Tasks will be added here dynamically -->
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Add New Task</h3>
+          <p>
+            Create a new task with details like priority, tags, and due date
+          </p>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="taskTitle" class="required">Title</label>
+            <input
+              type="text"
+              id="taskTitle"
+              class="form-control"
+              placeholder="What do you want to do?"
+            />
+            <p class="form-hint">
+              Press Enter to add, Shift+Enter to add and stay open
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="taskDescription">Description</label>
+            <textarea
+              id="taskDescription"
+              class="form-control"
+              placeholder="Add more details..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="dueDate">Due Date</label>
+            <input type="date" id="dueDate" class="form-control" />
+            <p class="form-hint">Pick a date or leave empty for no due date</p>
+          </div>
+
+          <div class="form-group">
+            <label>Category</label>
+            <select id="taskCategory" class="status-select">
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Priority</label>
+            <div class="priority-options">
+              <button class="priority-btn" data-priority="low">Low</button>
+              <button class="priority-btn" data-priority="medium">
+                Medium
+              </button>
+              <button class="priority-btn active" data-priority="high">
+                High
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="taskTags">Tags</label>
+            <input
+              type="text"
+              id="taskTags"
+              class="form-control"
+              placeholder="Add tags..."
+            />
+            <p class="form-hint">Press Enter to add tag. Max 6 tags.</p>
+            <div class="tags-container" id="tagsContainer">
+              <!-- Tags will be added here dynamically -->
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-cancel" id="cancelBtn">Cancel</button>
+          <button class="btn btn-primary" id="addTaskBtn">Add Task</button>
+        </div>
+      </div>
+    </div>
+    <script src="index.js"></script>
+  </body>
+</html>
